@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="Card" class="bg-lime-200">
+        <nav class="pt-3">
+            <div class=" ">
+                <div
+                    class="flex justify-between items-center px-7 py-5 bg-lime-600 rounded-md fixed w-full left-0 top-0 z-10">
+                    <div class="">
+                        <i class="fa-brands fa-sass text-6xl text-orange-200"> <span
+                                class="text-xl text-white">.com</span></i>
+                    </div>
+                    <div class="flex items-center gap-3 md:gap-5 lg:gap-10">
+                        <h1 @click="Homebtn"
+                            class="text-white font-sans font-semibold text-md cursor-pointer hover:bg-lime-400 px-3 py-2 rounded-xl">
+                            Home</h1>
+                        <h1 @click="Productbtn"
+                            class="text-white font-sans font-semibold text-md cursor-pointer hover:bg-lime-400 px-3 py-2 rounded-xl">
+                            Product</h1>
+                        <h1 @click="Aboutbtn"
+                            class="text-white font-sans font-semibold text-md cursor-pointer hover:bg-lime-400 px-3 py-2 rounded-xl">
+                            About
+                        </h1>
+                        <h1 @click="Contactbtn"
+                            class="text-white font-sans font-semibold text-md cursor-pointer hover:bg-lime-400 px-3 py-2 rounded-xl">
+                            Contact</h1>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div @click="CartBtn">
+                            <p class="font-sans text-white font-bold "> <i
+                                    class="fa-solid fa-cart-shopping text-white font-sans font-semibold text-3xl cursor-pointer"></i>
+                                {{cart.length}}</p>
+                        </div>
+                        <button @click="orderBtn"
+                            class="px-5 py-2 bg-lime-400 rounded-xl hover:bg-lime-500 cursor-pointer font-mono text-white">Order</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- home section -->
+        <section v-if="homesection">
+            <div class=" flex justify-center mt-30 gap-5 h-fit max-7xl">
+                <div
+                    class="relative bg-[url('https://i.pinimg.com/1200x/b7/9a/5d/b79a5d06e227764a17eb32d6fc0b7210.jpg')] bg-cover bg-center w-100 md:w-150 lg:w-180 h-30 md:h-40 lg:h-50 rounded-md ml-0 sm:ml-5">
+                    <i
+                        class="absolute fa-brands fa-sass text-5xl md:text-7xl lg:text-9xl text-orange-200 pl-40 md:pl-50 lg:pl-100 pt-7 md:pt-10 lg:pt-12"></i>
+                </div>
+                <div class="">
+                    <p class="font-sans text-lime-600 text-4xl w-100">Every Purchase Will be Made With
+                        <span class="italic text-orange-500 font-semibold">Pleasure</span>
+                    </p>
+                    <p class="text-lime-800 font-semibold">Buying of goods services using the Internet</p>
+                    <div class="mt-5 flex gap-5">
+                        <button @click="start"
+                            class="bg-lime-500 font-sans font-semibold px-5 py-3 rounded-full shadow-2xl text-white hover:bg-lime-600 cursor-pointer hover:scale-105 hover:duration-400">Start
+                            Shopping</button>
+                        <button @click="learn"
+                            class="bg-lime-500 font-sans font-semibold px-5 py-3 rounded-full shadow-2xl text-white hover:bg-lime-600 cursor-pointer hover:scale-105 hover:duration-400">Learn
+                            More</button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center items-center">
+                <div v-for="homeproduct in homeproducts" :key="homeproduct.id"
+                    class="bg-lime-200 shadow-2xl w-70 h-fit mt-10 shadow-2xl rounded-lg hover:scale-105 hover:duration-400">
+                    <img class="object-cover w-full h-80 p-1" :src="homeproduct.img" alt="">
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Product -->
+        <section v-if="Productsection">
+            <div class="flex justify-center items-center mt-25 ">
+                <div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-full h-fit gap-5">
+                        <div v-for="product in products" :key="product.id"
+                            class="bg-lime-500 w-90 h-fit  shadow-2xl rounded-lg pb-5">
+                            <img :src="product.img" alt="" class="w-90 h-90 p-5 object-cover">
+                            <div class="flex">
+                                <div class="flex flex-col w-100">
+                                    <p class="px-5 text-white font-bold text-xl font-mono">
+                                        {{product.brand}}
+                                    </p>
+                                    <p class="px-5 text-lime-800 font-bold text-xl font-mono">
+                                        ${{product.price}}
+                                    </p>
+                                </div>
+                                <div class="flex justify-end w-full px-5">
+                                    <button @click="buybtn(product)"
+                                        class="bg-yellow-200 text-lime-800 px-5 py-1 rounded-full hover:bg-yellow-300 hover:scale-105 hover:duration-400 cursor-pointer">Add
+                                        to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- about -->
+        <section v-if="Aboutsection">
+            <div class="p-5 flex justify-center rounded-md mt-20 h-screen">
+                <div class="space-y-3">
+                    <h1 class="font-sans text-4xl text-lime-800 font-semibold">Choose your <span
+                            class="text-orange-300 italic">Favorite</span> Products</h1>
+                    <h1 class="font-sans text-lg text-lime-800">Sass is an online selling platform targeting
+                        audience with trends clothes, sandals, men's wear, children's wear, jewerly, perfumes,
+                        luxury items, everyday make-pu, and many more. It tends to help customer finding their
+                        needs.</h1>
+                    <div class="hidden lg:block">
+                        <h1 class="font-sans text-4xl text-lime-800 font-bold text-center pt-20">CATEGORIES</h1>
+                        <div class="flex justify-center">
+                            <div class="grid grid-cols-8 gap-5">
+                                <div v-for="aboutproduct in aboutproducts" :key="aboutproduct.id" class="">
+
+                                    <img class="shadow-2xl w-30 h-30 rounded-full object-cover hover:scale-105 hover:duration-400"
+                                        :src="aboutproduct.img" alt="">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <img class="w-100 h-80" src="/sheila/VUE.html/shopping-removebg-preview.png" alt="">
+            </div>
+        </section>
+
+        <!-- contact -->
+        <section v-if="Contactsection">
+            <div class="flex justify-center items-center w-full h-screen">
+                <div>
+                    <h1 class="text-5xl font-sans font-bold text-lime-800 cursor-pointer">Contact us @<span
+                            class="text-orange-600 text-3xl italic cursor-pointer"> Sass_143@gmail.com</span></h1>
+                    <div class="flex items-center gap-5">
+                        <p class="cursor-pointer"><i class="fa-brands fa-facebook text-blue-600 "></i>Sass Online Shop
+                        </p>
+                        <p class="cursor-pointer"><i
+                                class="fa-brands fa-square-instagram text-pink-500 "></i>Sass_OnlineShop</p>
+                    </div>
+                    <p class="w-150 font-sans text-lime-800 mt-5">Didn't find the answers you're looking for? Please
+                        complete
+                        the form below. Try to be as specific as possible , and make sure to enter your correct email
+                        address. We look forward to hearing from you.</p>
+                    <div class="pt-5">
+                        <p class="text-lime-800 font-sans text-sm pb-1">Please fill your request below</p>
+                        <div class="flex gap-2">
+                            <textarea v-model="feedback" class="px-3 py-2 bg-lime-100 rounded-lg w-80"></textarea>
+                            <button @click="enterbtn"
+                                class="p-2 bg-lime-100 rounded-lg w-15 text-lime-800 cursor-pointer">Enter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- cart -->
+        <section v-if="Cartsection">
+            <div class="flex flex-col justify-center items-center gap-2 py-3 mt-20 h-fit">
+                <h1 class="font-sans text-center text-3xl font-bold text-lime-500">My Cart [{{cart.length}}]</h1>
+                <div class="">
+                </div>
+                <div v-for="(items, index) in cart" :key="items.id"
+                    class="bg-lime-500 w-300 h-fit shadow-2xl rounded-lg">
+                    <div class="flex justify-between items-center px-10">
+                        <div class=" flex items-center">
+                            <img :src="items.img" alt="" class="w-50 h-50 p-3 object-cover rounded-lg">
+                            <p class="px-5 text-white font-bold text-xl font-mono">
+                                {{items.brand}}
+                            </p>
+                            <p class="px-5 text-lime-800 font-bold text-xl font-mono">
+                                ${{items.price}}
+                            </p>
+
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button @click="orderbtn()"
+                                class="bg-lime-700 text-white px-5 py-3 rounded-full hover:bg-lime-800 hover:scale-105 hover:duration-400 cursor-pointer">BUY</button>
+                            <button @click="Cancelcart(index)"
+                                class="bg-red-500 text-white px-5 py-3 rounded-full hover:bg-red-600 hover:scale-105 hover:duration-400 cursor-pointer">CANCEL</button>
+                        </div>
+                    </div>
+                </div>
+                <div V-if="cart.length > 0" class="flex justify-between items-center w-200 pt-15 pb-5">
+                    <h1 class="font-bold font-sans ">Total: $ <span>{{total}}</span></h1>
+                    <button @click="purchaseAll()"
+                        class="bg-lime-700 text-white px-5 py-3 rounded-full hover:bg-lime-800 hover:scale-105 hover:duration-400 cursor-pointer">Purchase
+                        All</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Order form -->
+        <section v-if="orderform">
+            <div class="flex flex-col justify-center items-center gap-2 py-3 mt-20 h-fit">
+                <div class="">
+                    <h1 class="font-sans text-center text-3xl font-bold text-lime-500">My Order</h1>
+                </div>
+                <div v-for="(orders, index) in ordercart" :key="orders.id"
+                    class="bg-lime-500 w-200 h-fit shadow-2xl rounded-lg pb-5">
+                    <div class="flex justify-between items-center px-10">
+                        <img :src="orders.img" alt="" class="w-50 h-50 p-5 object-cover">
+                        <p class="px-5 text-white font-bold text-xl font-mono">
+                            {{orders.brand}}
+                        </p>
+                        <p class="px-5 text-lime-800 font-bold text-xl font-mono">
+                            ${{orders.price}}
+                        </p>
+
+                        <button
+                            class="bg-lime-700 text-white px-5 py-1 rounded-full hover:bg-lime-800 hover:scale-105 hover:duration-400 cursor-pointer">ORDERED</button>
+                    </div>
+                </div>
+                <button @click="cancelbtn" class="px-5 py-2 bg-lime-400 text-white rounded-full">Cancel</button>
+            </div>
+        </section>
+
+        <footer v-if="footersec" class="w-full bg-lime-950 mt-10">
+            <div class="flex justify-around py-5">
+                <div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-location-dot text-lime-500"></i>
+                        <p class="text-lime-300 font-sans text-lg"> Kapalong, DDN</p>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-phone-flip text-lime-500"></i>
+                        <p class="text-lime-300 font-sans text-lg"> 0932 2322 123</p>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-envelope text-lime-500"></i>
+                        <p class="text-lime-300 font-sans text-lg"> Sass_143@gmail.com</p>
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <h1 class="text-lime-500 font-sans text-2xl font-bold">About the Page</h1>
+                        <p class="text-lime-300 font-sans text-md w-100">This page is for selling products purposes
+                            only. The seller's aim is to help customers find trends clothes, accessories, and etc.</p>
+                    </div>
+                    <div>
+                        <i class="fa-brands fa-square-facebook text-4xl text-lime-600"></i>
+                        <i class="fa-brands fa-square-instagram text-4xl text-lime-600"></i>
+                        <i class="fa-brands fa-linkedin-in text-4xl text-lime-600"></i>
+                        <i class="fa-brands fa-pixiv text-4xl text-lime-600"></i>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    orderform: false,
+                    homesection: true,
+                    Productsection: false,
+                    Aboutsection: false,
+                    Contactsection: false,
+                    Cartsection: false,
+                    footersec: true,
+
+                    cart: [],
+                    total: 0,
+
+                    products: [
+                        { id: 1, img: 'https://i.pinimg.com/736x/1e/ed/fb/1eedfbdb330790f585ad3166b7ec933c.jpg', brand: 'Channel Bag', price: 539 },
+                        { id: 2, img: 'https://i.pinimg.com/736x/f3/d4/9a/f3d49adfd389c1c48e18c80399277b0d.jpg', brand: 'Crocs Mega', price: 102 },
+                        { id: 3, img: 'https://i.pinimg.com/1200x/7d/e4/a4/7de4a4d246ad9f6eb6e04ceb366a40af.jpg', brand: 'Nike Cap', price: 205 },
+                        { id: 4, img: 'https://i.pinimg.com/736x/20/c4/b1/20c4b12b47edb23cb70d1fb67b2554dd.jpg', brand: 'Dress for kids', price: 300 },
+                        { id: 5, img: 'https://i.pinimg.com/736x/be/08/6c/be086cfb731929f849a1eedb25857348.jpg', brand: 'Channel lime Perfume', price: 412 },
+                        { id: 6, img: 'https://i.pinimg.com/1200x/06/5e/0d/065e0d33fdfd9316f50892b6a38693d1.jpg', brand: 'Polo Shirt Buttom Up', price: 199 },
+                    ],
+
+                    homeproducts: [
+                        { id: 1, img: 'https://images.unsplash.com/photo-1614179689702-355944cd0918?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+                        { id: 2, img: 'https://images.unsplash.com/photo-1589642380614-4a8c2147b857?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+                        { id: 3, img: 'https://images.unsplash.com/photo-1777979926381-46ffc1395cf8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+                        { id: 4, img: 'https://plus.unsplash.com/premium_photo-1681276170281-cf50a487a1b7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+                        { id: 5, img: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+                    ],
+
+                    aboutproducts: [
+                        { id: 1, img: 'https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/75cbd3dc-5c38-4654-812e-a1a6a7218aec/AS+M+NK+DZ+TEE.png' },
+                        { id: 2, img: 'https://i.pinimg.com/originals/2e/93/ca/2e93caa32fcbede306903c0aa12b1aa4.jpg' },
+                        { id: 3, img: 'https://tse2.mm.bing.net/th/id/OIP.8RaRmZZF41xQL74Y5YwtYgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3' },
+                        { id: 4, img: 'https://cdn.thecollector.com/wp-content/uploads/2023/05/luxury-goods.jpg?width=1200&quality=100&dpr=2' },
+                        { id: 5, img: 'https://www.marketing91.com/wp-content/uploads/2018/05/Luxury-Brands.jpg' },
+                        { id: 6, img: 'https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/5b1b474b-8259-4262-a55d-6c16d3bf25f3/AS+W+NK+DF+VICTORY+DRESS.png' },
+                        { id: 7, img: 'https://tse1.explicit.bing.net/th/id/OIP.ju5rwl0gVrhUijVsWfKkrAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3' },
+                        { id: 8, img: 'https://i.pinimg.com/originals/1d/52/f7/1d52f7f3a990f7c928e54e330a2044ec.jpg' },
+                        { id: 9, img: 'https://i5.walmartimages.com/seo/Fantaslook-Dressy-Tank-Tops-for-Women-Keyhole-Pleated-Sleeveless-Blouses-Business-Casual-Tops-Work-Shirts_c0f6722a-024e-4ddc-a49b-bdb434918a76.b1c9ffe818b94f9df8ea8e3701f68a0c.jpeg' },
+                        { id: 10, img: 'https://i5.walmartimages.com/seo/Crocs-Toddler-Kids-Bayaband-Clog_2bff61a9-006d-4594-8c3a-9c018ed34ae8.2b4ba10d96622edd23ca1848a2de9c07.jpeg' },
+                        { id: 11, img: 'https://i.pinimg.com/originals/57/23/55/572355bf07a247c3d6458d8f24b9e7ba.jpg' },
+                        { id: 12, img: 'https://www.chanel.com/images/t_fashionzoom1/f_auto/rectangle-sunglasses-tortoise-acetate-acetate-packshot-extra-a71526x02016s9519-9522245894174.jpg' },
+                        { id: 13, img: 'https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/17572eea-00fd-441d-9898-a9d9f509e8b9/AIR+JORDAN+1+MID.png' },
+                        { id: 14, img: 'https://i5.walmartimages.com/seo/Ecetana-Flat-Sandals-for-Women-Soft-Leather-Sandals-Slides-for-Women-Summer-Shoes_b1ab9b1d-2d20-418f-bed2-a1346c1f0caa.a5259ae4eccef8f107dd60fb37c7884a.jpeg' },
+                        { id: 15, img: 'https://assets.replocdn.com/projects/61f416aa-0d27-401b-bc0e-9933f0662cda/4b279bde-147d-4495-82f6-d4593db136e2' },
+                        { id: 16, img: 'https://i5.walmartimages.com/seo/REDARER-Girls-Ruffle-Sleeve-Tiered-Dress-with-Tie-Belt-Elegant-Chiffon-A-Line-Party-Dress-6-7-Years_5fc74cf2-646c-4a90-a534-6a180a9578f1.660b7393aacc1a393f7971dcb42eabbf.jpeg' },
+                    ]
+                }
+            },
+            methods: {
+                orderBtn() {
+                    this.orderform = true;
+                    this.homesection = false;
+                    this.Productsection = false;
+                    this.Aboutsection = false;
+                    this.Contactsection = false;
+                    this.Cartsection = false;
+                    this.footersec = false;
+                },
+                cancelbtn() {
+                    this.orderform = false;
+                    this.Productsection = true;
+
+                },
+                Homebtn() {
+                    this.homesection = true;
+                    this.Productsection = false;
+                    this.Contactsection = false;
+                    this.Aboutsection = false;
+                    this.Cartsection = false;
+
+
+                },
+
+                start() {
+                    this.Productsection = true;
+                    this.homesection = false;
+                    this.orderform = false;
+                    this.Contactsection = false;
+                    this.Aboutsection = false;
+                    this.Cartsection = false;
+                },
+
+                learn() {
+                    this.Aboutsection = true;
+                    this.homesection = false;
+                    this.Productsection = false;
+                    this.Contactsection = false;
+                    this.Cartsection = false;
+                },
+
+                Productbtn() {
+                    this.Productsection = true;
+                    this.homesection = false;
+                    this.orderform = false;
+                    this.Contactsection = false;
+                    this.Aboutsection = false;
+                    this.Cartsection = false;
+
+
+                },
+                Aboutbtn() {
+                    this.Aboutsection = true;
+                    this.homesection = false;
+                    this.Productsection = false;
+                    this.Contactsection = false;
+                    this.Cartsection = false;
+
+
+                },
+                Contactbtn() {
+                    this.Contactsection = true;
+                    this.Aboutsection = false;
+                    this.homesection = false;
+                    this.Productsection = false;
+                    this.Cartsection = false;
+
+                },
+
+                CartBtn() {
+                    this.Cartsection = true;
+                    this.Contactsection = false;
+                    this.Aboutsection = false;
+                    this.homesection = false;
+                    this.Productsection = false;
+                    this.footersec = false;
+                    this.orderform = false;
+
+
+
+                },
+                Cancelcart(index) {
+                    this.cart.splice(index, 1);
+                },
+
+                buybtn(product) {
+                    alert('Added to cart');
+                    this.cart.push({ img: product.img, price: product.price });
+                    this.total += product.price;
+
+                },
+
+                // orderbtn() {
+                //     this.cart.push();
+                //     alert('checked out successfuly');
+                // },
+
+                purchaseAll() {
+
+                    alert("purchased All!")
+                    this.cart = [];
+                    this.total = 0;
+                },
+
+                enterbtn() {
+                    alert('Submitted')
+
+                }
+
+            }
+        }).mount('#Card');
+    </script>
+</body>
+
+</html>
